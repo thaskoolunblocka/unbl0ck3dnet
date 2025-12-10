@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sleek Games Home</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c5cff; /* purple */
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.025);
+      --radius:16px;
+      --shadow: 0 6px 24px rgba(2,6,23,0.6);
+      --glass-border: rgba(255,255,255,0.04);
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg) 0%, #071021 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    .container{
+      width:1100px;
+      max-width:calc(100% - 48px);
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      padding:28px;
+      box-shadow:var(--shadow);
+      border:1px solid var(--glass-border);
+      backdrop-filter: blur(8px) saturate(120%);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;\      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .logo{
+      width:64px;height:64px;border-radius:14px;
+      display:grid;place-items:center;font-weight:700;font-size:20px;
+      background:linear-gradient(135deg,var(--accent),#3dd5ff);
+      box-shadow:0 6px 20px rgba(124,92,255,0.18), inset 0 -6px 18px rgba(255,255,255,0.03);
+      color:#061226;
+    }
+
+    .title{
+      line-height:1;
+    }
+    .title .main{font-size:18px;font-weight:700;letter-spacing:0.2px}
+    .title .sub{font-size:12px;color:var(--muted);margin-top:3px}
+
+    /* search */
+    .search-wrap{
+      flex:1;display:flex;justify-content:center;padding:0 18px;
+    }
+    .search{
+      width:100%;max-width:640px;background:var(--glass);border-radius:999px;padding:10px 14px;display:flex;align-items:center;gap:8px;border:1px solid var(--glass-border);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .search:focus-within{transform:translateY(-2px);box-shadow:0 10px 30px rgba(7,12,28,0.6)}
+    .search input{flex:1;background:transparent;border:0;outline:none;color:inherit;font-size:14px;padding:6px}
+    .search .k{font-size:13px;color:var(--muted)}
+
+    .actions{display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border);font-size:13px;color:var(--muted)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#3dd5ff);color:#061226;font-weight:700;border:none;box-shadow:0 8px 24px rgba(124,92,255,0.12)}
+
+    /* menu below header */
+    nav.menu{display:flex;gap:10px;align-items:center;padding:10px 0;margin-top:6px}
+    nav.menu button{background:transparent;border:none;color:var(--muted);padding:8px 12px;border-radius:12px;font-size:13px;cursor:pointer}
+    nav.menu button.active{color:#e9f0ff;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border)}
+
+    main{margin-top:12px}
+
+    .grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:12px
+    }
+
+    .card{
+      background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01));border-radius:14px;padding:14px;border:1px solid var(--glass-border);cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease, opacity .15s ease;display:flex;flex-direction:column;gap:10px;min-height:120px;justify-content:space-between;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .card .name{font-weight:700}
+    .card .meta{font-size:12px;color:var(--muted)}
+    .card .play{align-self:flex-end;padding:8px 10px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#3dd5ff);color:#061226;font-weight:700;border:none}
+
+    .empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:760px){header{flex-direction:column;align-items:stretch}.search-wrap{order:2}.actions{order:3;justify-content:flex-end}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:420px){.grid{grid-template-columns:1fr}}
+
+    /* subtle entrance */
+    .fade-in{opacity:0;transform:translateY(8px);animation:pop .5s forwards}
+    @keyframes pop{to{opacity:1;transform:none}}
+
+    /* focus styles */
+    button:focus, .card:focus{outline:2px solid rgba(124,92,255,0.18);outline-offset:3px}
+
+  </style>
+</head>
+<body>
+  <div class="container fade-in">
+    <header>
+      <div class="brand">
+        <div class="logo">g4</div>
+        <div class="title">
+          <div class="main">g4m3z0n3</div>
+          <div class="sub">sleek. modern. unblocked.</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search" role="search" aria-label="Search games">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden style="opacity:.7"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6"></circle></svg>
+          <input id="search" placeholder="search games, tags, or id..." aria-label="Search games" />
+          <div class="k">/</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn">categories</button>
+        <button class="btn btn-primary">sign in</button>
+      </div>
+    </header>
+
+    <nav class="menu" role="navigation" aria-label="Game categories">
+      <button class="active" data-cat="all">all</button>
+      <button data-cat="featured">featured</button>
+      <button data-cat="puzzle">puzzle</button>
+      <button data-cat="arcade">arcade</button>
+      <button data-cat="strategy">strategy</button>
+      <button data-cat="multiplayer">multiplayer</button>
+    </nav>
+
+    <main>
+      <section id="games-grid" class="grid" aria-live="polite"></section>
+      <div id="empty" class="empty" hidden>No games found. Try a different search.</div>
+    </main>
+  </div>
+
+  <script>
+    // sample games list (replace/add your own). keep id and tags for filtering.
+    const games = [
+      {id:'g4m3z0n3', name:'g4m3z0n3: neon runner', tags:['arcade','featured']},
+      {id:'unbl0ck3dnet', name:'unbl0ck3dnet: escape', tags:['puzzle']},
+      {id:'pl4yr00m77', name:'pl4yr00m77: arena', tags:['multiplayer','arcade']},
+      {id:'h4xg4m3s24', name:'h4xg4m3s24: hack & dash', tags:['arcade']},
+      {id:'g4m3p0rt41', name:'g4m3p0rt41: portal logic', tags:['puzzle','featured']},
+      {id:'n3tpl4y360', name:'n3tpl4y360: cosmic', tags:['strategy']},
+      {id:'cyb3rg4m3s21', name:'cyb3rg4m3s21: cyber clash', tags:['multiplayer','strategy']},
+      {id:'m4tr1xpl4y', name:'m4tr1xpl4y: matrix drift', tags:['arcade']},
+      {id:'gl1tchg4m3s12', name:'gl1tchg4m3s12: glitch maze', tags:['puzzle']},
+      {id:'r00tg4m3s42', name:'r00tg4m3s42: root defense', tags:['strategy']},
+      {id:'n3onpl4y808', name:'n3onpl4y808: neon blocks', tags:['arcade','featured']},
+      {id:'g4m3c0r3x', name:'g4m3c0r3x: corestrike', tags:['multiplayer']}
+    ];
+
+    const grid = document.getElementById('games-grid');
+    const empty = document.getElementById('empty');
+    let activeCategory = 'all';
+
+    function createCard(game){
+      const el = document.createElement('button');
+      el.className = 'card';
+      el.setAttribute('data-id',game.id);
+      el.innerHTML = `
+        <div>
+          <div class="name">${escapeHTML(game.name)}</div>
+          <div class="meta">${escapeHTML(game.id)} · ${game.tags.join(', ')}</div>
+        </div>
+        <div>
+          <button class="play" aria-label="Play ${escapeHTML(game.name)}">play</button>
+        </div>
+      `;
+      // keyboard friendly
+      el.addEventListener('click', ()=>openGame(game));
+      el.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') openGame(game) });
+      return el;
+    }
+
+    function render(list){
+      grid.innerHTML='';
+      if(list.length===0){ empty.hidden=false; grid.hidden=true; return }
+      empty.hidden=true; grid.hidden=false;
+      const frag = document.createDocumentFragment();
+      list.forEach(g=>frag.appendChild(createCard(g)));
+      grid.appendChild(frag);
+    }
+
+    function openGame(game){
+      // placeholder - replace with actual navigation
+      alert('opening: ' + game.name + "\n(id: " + game.id + ")");
+    }
+
+    // search + filter
+    const searchIn = document.getElementById('search');
+    let q = '';
+    searchIn.addEventListener('input', debounce(()=>{
+      q = searchIn.value.trim().toLowerCase();
+      applyFilters();
+    }, 180));
+
+    // category buttons
+    document.querySelectorAll('nav.menu button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('nav.menu button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        applyFilters();
+      })
+    });
+
+    function applyFilters(){
+      const filtered = games.filter(g=>{
+        const matchesCat = activeCategory === 'all' || g.tags.includes(activeCategory);
+        const matchesQ = !q || g.name.toLowerCase().includes(q) || g.id.toLowerCase().includes(q) || g.tags.join(' ').includes(q);
+        return matchesCat && matchesQ;
+      });
+      render(filtered);
+    }
+
+    // small utilities
+    function escapeHTML(s){ return String(s).replace(/[&<>\"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) }
+    function debounce(fn,ms=100){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), ms) }}
+
+    // initial render
+    applyFilters();
+
+    // keyboard: focus search with '/'
+    window.addEventListener('keydown', (e)=>{ if(e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){ e.preventDefault(); searchIn.focus(); }});
+
+  </script>
+</body>
+</html>
